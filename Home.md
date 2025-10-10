@@ -53,13 +53,13 @@ If your template version doesn’t include it, follow these steps:
 
    ```toml
    [package.dependencies]
-   Conductor-Conductor = "0.1.9"
+   Conductor-Conductor = "0.2.0"
    ```
 
 2. **(Optional)** Add Conductor as a build dependency in your `.csproj` file *(coming soon)*:
 
    ```xml
-   <PackageReference Include="Conductor" Version="0.1.9" />
+   <PackageReference Include="Conductor" Version="0.2.0" />
    ```
 
 </details>
