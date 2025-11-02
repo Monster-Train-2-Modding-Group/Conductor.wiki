@@ -7,7 +7,7 @@ This card effect allows you to **permanently upgrade** the cards.
 Additionally, this card effect doesn’t suffer from the limitations of the aforementioned `CardEffect` — it can be used within Character Trigger effects.
 
 > [!WARNING]
-> If applying a **permanent upgrade**, you **should not** modify the `CardUpgradeState` via `CardTraitState.OnCardBeingUpgraded`. Any modifications to the `CardUpgrade` done by such a function will not be saved and will be lost if the game is reloaded via undo or save/reload. Only the **original stats** from the `CardUpgradeData` will be preserved in such a case.
+> If applying a **permanent upgrade**, you **should not** modify the `CardUpgrade` via a CardTrait's `CardTraitState.OnCardBeingUpgraded`. Any modifications to the `CardUpgrade` done in such a way will not be saved and will be lost if the game is reloaded via undo or save/reload. Only the **original stats** from the `CardUpgradeData` will be preserved in such a case.
 
 **Parameters**
 
