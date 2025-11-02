@@ -52,3 +52,44 @@ Additionally, this card effect doesn’t suffer from the limitations of the afor
   }
 ]
 ```
+
+## `CardEffectAddStatusEffectPerAnotherStatusEffect`
+
+Similar to `CardEffectAddStatusEffectPerOtherEffect`, except for a slight behavior change:  
+when multiple units are targeted, this effect processes **character by character**,  
+getting a status the character has and giving a multiple of another —  
+rather than summing up all targets' statuses and applying one combined effect.
+
+**Effect Test**
+The test passes if **any character targeted** has stacks of the first status preset in `param_status_effects`.
+
+**Parameters**
+
+| Parameter | Description |
+|------------|-------------|
+| `param_status_effects` | A list of two entries: <br>• **First** — the effect to check and get stacks of. <br>• **Second** — the effect to give, along with a multiplier. <br><br>Adds `(count of second effect) * (count of first)` stacks of the second status effect. |
+
+**Example JSON**
+
+```json
+"effects": [
+  {
+    "id": "GiveFiveSapForEveryStackOfPyregel",
+    "name": {
+      "id": "@CardEffectAddStatusEffectPerAnotherStatusEffect",
+      "mod_reference": "Conductor"
+    },
+    "target_mode": "drop_target_character",
+    "target_team": "both",
+    "param_status_effects": [
+      {
+        "status": "pyregel",
+        "count": 0
+      },
+      {
+        "status": "debuff",
+        "count": 5
+      }
+    ]
+  }
+]
