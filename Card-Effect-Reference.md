@@ -96,6 +96,7 @@ The test passes if **any character targeted** has stacks of the first status pre
     ]
   }
 ]
+```
 
 ## `CardEffectAddStatusEffectUpToMaximum`
 
