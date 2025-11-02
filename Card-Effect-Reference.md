@@ -9,6 +9,9 @@ Additionally, this card effect doesn’t suffer from the limitations of the afor
 > [!WARNING]
 > If applying a **permanent upgrade**, you **should not** modify the `CardUpgrade` via a CardTrait's `CardTraitState.OnCardBeingUpgraded`. Any modifications to the `CardUpgrade` done in such a way will not be saved and will be lost if the game is reloaded via undo or save/reload. Only the **original stats** from the `CardUpgradeData` will be preserved in such a case.
 
+**Effect Test**
+This effect fails if there are zero card targets.
+
 **Parameters**
 
 | Parameter | Description |
@@ -89,6 +92,44 @@ The test passes if **any character targeted** has stacks of the first status pre
       {
         "status": "debuff",
         "count": 5
+      }
+    ]
+  }
+]
+
+## `CardEffectAddStatusEffectUpToMaximum`
+
+Gives a status effect up to a specified maximum.  
+This card effect does **not** consider modifications from `CardTraits`, `RoomModifiers`, or `Dualism`.
+
+**Effect Test**
+This effect fails if param_bool is set to true and there are zero targets or if param_bool is false there are zero targets and the `target_mode` was `drop_target_character`
+
+**Parameters**
+
+| Parameter | Description |
+|------------|-------------|
+| `param_bool` | **Strict Target Checking** — <br>`true`: Always fail the test if zero targets. <br>`false`: Zero targets allowed unless the `target_mode` is `"drop_target_character"`. |
+| `param_status_effects` | Singular status effect to add. Only provide **one** status effect. |
+| `param_int` | The **maximum** number of stacks the target(s) can have. |
+
+**Example JSON**
+
+```json
+"effects": [
+  {
+    "id": "GiveTwoRageButWithAMaximumOfThreeRage",
+    "name": {
+      "id": "@CardEffectAddStatusEffectUpToMaximum",
+      "mod_reference": "Conductor"
+    },
+    "target_mode": "drop_target_character",
+    "target_team": "both",
+    "param_int": 3,
+    "param_status_effects": [
+      {
+        "status": "buff",
+        "count": 2
       }
     ]
   }
