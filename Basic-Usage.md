@@ -1,5 +1,3 @@
-# Basic Usage
-
 If you want to use an item that is in Conductor, you must reference it from within your json.
 
 For instance if you want to use the status effect "Construct", anywhere you would specify a status effect normally instead you replace it with the following JSON object `{"id": "@ID", "mod_reference": "Conductor"}` For example. If you wanted a Card Effect that applies Construct 5 to all characters in room.
