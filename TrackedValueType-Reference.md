@@ -51,3 +51,7 @@ These tracked values aggregate statistics across all copies of cards sharing the
 - **`@NumSpecificCardExhausted`**
   - **Valid Outside Battle:** No
   - **Description:** Counts the total number of times any card from the same `CardData` has been exhausted.
+
+## Making your own Tracked Value Statistic
+
+See the Trainworks wiki [Custom Tracked Values](https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/wiki/Custom-Tracked-Values) tutorial.
