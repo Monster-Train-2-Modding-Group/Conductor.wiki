@@ -123,6 +123,9 @@ Conductor adds several custom target modes for units and cards. To reference a C
 
 ## Custom Target Selectors (C# API)
 
+> [!NOTE]
+> There is a limit of the number of TargetModes that can exist across all mods, TargetModes should be **highly** reusable, consider making a request for a new TargetMode or making a Pull Request with your new target mode implementation.
+
 Mods depending on Conductor can implement custom reusable target modes by subclassing `CharacterTargetSelector` or `CardTargetSelector` in the `Conductor.TargetModes` namespace:
 
 - **`CharacterTargetSelector`:**
@@ -132,6 +135,3 @@ Mods depending on Conductor can implement custom reusable target modes by subcla
 - **`CardTargetSelector`:**
   - Override `PreCollectTargets(...)`, `CollectTargetCards(...)`, or `CollectCards(...)` (for `DeckScreen` targeting) to select custom card targets.
     
-
-> [!NOTE]
-> There is a limit of the number of TargetModes that can exist across all mods, TargetModes should be **highly** reusable, consider making a request for a new TargetMode or making a Pull Request with your new target mode implementation.
