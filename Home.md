@@ -25,10 +25,10 @@ Conductor provides:
    Provide a library of helper functions and abstractions over the Monster Train 2 codebase to reduce common pitfalls.  
 
 2. **Reduce patching complexity**  
-   Add hooks to interesting areas of code so modders can avoid writing Harmony patches.  
+   Add hooks to interesting areas of code so modders can avoid writing Harmony patches. Fewer Harmony patches means less of a change of breakages or incompatibility between mods.  
 
 3. **Empower non-programmers**  
-   Include reusable effects, triggers, traits/keywords, and status effects that allow creators to build content without extensive coding knowledge.  
+   Include reusable effects, triggers, traits/keywords, and status effects that allow creators to build content without extensive coding knowledge.  Additionally new effects can be requested on the #mt2-modding channel on the [Shiny Shoe discord](https://discord.gg/6qBCCMU8vP) channel.
 
 ---
 
@@ -45,7 +45,7 @@ If you’re using a mod manager, any mod that depends on **Conductor** will auto
 <details>
 <summary><strong>For Mod Developers</strong></summary>
 
-Conductor is typically included with the [**MT2 Modding Template**](https://github.com/Monster-Train-2-Modding-Group/Mod-Template).
+Conductor is included with the [**MT2 Modding Template**](https://github.com/Monster-Train-2-Modding-Group/Mod-Template).
 
 If your template version doesn’t include it, follow these steps:
 
@@ -53,13 +53,13 @@ If your template version doesn’t include it, follow these steps:
 
    ```toml
    [package.dependencies]
-   Conductor-Conductor = "0.2.0"
+   Conductor-Conductor = "0.6.1"
    ```
 
-2. **(Optional)** Add Conductor as a build dependency in your `.csproj` file *(coming soon)*:
+2. **(Optional)** Add Conductor.MonsterTrain2 as a build dependency in your `.csproj` file:
 
    ```xml
-   <PackageReference Include="Conductor" Version="0.2.0" />
+   <PackageReference Include="Conductor.MonsterTrain2" Version="0.6.*" />
    ```
 
 </details>
