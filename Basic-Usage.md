@@ -34,3 +34,5 @@ This substitution works for any field you specify that is a reference to an obje
 ```
 
 **WARNING** Please do not copy any code from Conductor (forking and making small modifications to the Effect classes is OK). This library is designed to be reusable. Mods can depend on this library and cards from mods can interact with each other easily. These interactions will not happen if for instance a status effect is copied from conductor to your mod, and another mod made a artifact that modifies some aspect about the status effect you copied, since now there's two distinct versions of the status effect that now exists.
+
+In addition to the above please do not patch any of the functions provided in this library or modify when any of the triggers fire. Again the library is used across all Monster Train 2 mods so modifications will reflect in their mods, possibly causing breakages or unexpected behavior. If you wish for something to be modified then file an issue, PR, or come make the suggestion in discord #mt2-modding.
