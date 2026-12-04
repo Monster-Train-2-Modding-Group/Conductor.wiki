@@ -9,7 +9,8 @@ Conductor adds several custom target modes for units and cards. To reference a C
 
 ## Positional Target Modes (Relative to Self)
 
-> **Note:** These target modes rely on `selfTarget` and as such are **only valid** for effects executed within a `CharacterTrigger`. Using them in any other place will log a warning and fail to select targets.
+> [!NOTE]
+> These target modes rely on `selfTarget` and as such are **only valid** for effects executed within a `CharacterTrigger`. Using them in any other place will log a warning and fail to select targets.
 
 - **`@in_front_of_self`**
   - **Scope:** Single Target (Current Room)
@@ -132,6 +133,5 @@ Mods depending on Conductor can implement custom reusable target modes by subcla
   - Override `PreCollectTargets(...)`, `CollectTargetCards(...)`, or `CollectCards(...)` (for `DeckScreen` targeting) to select custom card targets.
     
 
-> !NOTE
-> 
+> [!NOTE]
 > There is a limit of the number of TargetModes that can exist across all mods, TargetModes should be **highly** reusable, consider making a request for a new TargetMode or making a Pull Request with your new target mode implementation.
