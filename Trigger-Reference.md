@@ -1,5 +1,3 @@
-Character & Card Triggers
-
 Conductor adds new `CharacterTrigger` and `CardTrigger` types, along with hidden silent event triggers for listening to internal unit state changes.
 
 To reference a Conductor trigger in JSON, specify the `@`-prefixed ID along with `"mod_reference": "Conductor"`:
