@@ -1,4 +1,4 @@
-Conductor provides a set of reusable status effects.
+Conductor provides a set of reusable status effects and interfaces for helping programmers create their own implementations.
 
 To reference a Conductor status effect in JSON (such as in `param_status_effects` arrays on cards or units), specify the `@`-prefixed ID along with `"mod_reference": "Conductor"`:
 
@@ -68,3 +68,67 @@ To reference a Conductor status effect in JSON (such as in `param_status_effects
 - **`@replicate`** (**Replicate**)
   - **Stackable:** Yes
   - **Effect:** The next time this unit is killed, creates 1 copy per stack of Replicate with this unit's upgrades and stat changes applied.
+
+---
+
+## Status Effect Helper Interfaces
+
+Conductor provides several C# interfaces in the `Conductor.Interfaces` namespace that can be implemented on custom `StatusEffectState` classes to hook into common status effect behaviors without writing Harmony patches.
+
+```csharp
+using Conductor.Interfaces;
+```
+
+---
+
+### `IStatusEffectModifyOtherStatusEffect`
+
+Allows a status effect to modify the number of stacks of another status effect being applied to the unit. For examples implementing the interface see Divine Blessing and Hex.
+
+```csharp
+public interface IStatusEffectModifyOtherStatusEffect
+{
+    int OnOtherStatusEffectBeingAdded(int myStacks, string statusId, int numStacks);
+}
+```
+
+* **`myStacks`:** Current stack count of this status effect on the unit.
+* **`statusId`:** The ID of the status effect being applied.
+* **`numStacks`:** The incoming stack count, already modified by Dualism, card traits, and room modifiers.
+* **Returns:** The modified number of stacks to apply.
+
+---
+
+### `IStatusEffectChangeAttackingTargetMode`
+
+Allows a status effect to override the unit's attacking `TargetMode` (used by Conductor's **Skewer** status effect, for example).
+
+```csharp
+public interface IStatusEffectChangeAttackingTargetMode
+{
+    int Precedence { get; }
+    int Priority { get; }
+    TargetMode TargetMode { get; }
+}
+```
+
+* **`Precedence`:** Determines priority relative to vanilla target-mode overrides (`0`: overrides Sweep, `1`: overrides Sniper).
+* **`Priority`:** Tiebreaker across mods when `Precedence` matches; lower values have higher priority (picking a random number is recommended for coordination across mods).
+* **`TargetMode`:** The `TargetMode` to use when the unit attacks.
+
+---
+
+### `IStatusEffectModifyTriggerFireCount`
+
+Allows a status effect to add extra activations whenever a character trigger fires on the unit (used by Conductor's **Hyper** status effect, for example).
+
+```csharp
+public interface IStatusEffectModifyTriggerFireCount
+{
+    int GetTriggerFireCount(CharacterTriggerData.Trigger trigger, CharacterTriggerState? triggerStateContext);
+}
+```
+
+* **`trigger`:** The `CharacterTriggerData.Trigger` type being fired.
+* **`triggerStateContext`:** The firing `CharacterTriggerState` instance (nullable).
+* **Returns:** The number of *additional* times the trigger should fire.
