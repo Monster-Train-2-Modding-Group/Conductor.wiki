@@ -108,7 +108,8 @@ Conductor provides extension methods on `CharacterTriggerData.Trigger` in the `C
 using Conductor.Extensions;
 ```
 
-> **Note:** All event-binding extension methods only accept custom `CharacterTriggerData.Trigger` enum values. Calling them on a vanilla trigger logs an error and is ignored.
+> [!Note]
+> All event-binding extension methods only accept custom `CharacterTriggerData.Trigger` enum values. Calling them on a vanilla trigger logs an error and is ignored.
 
 ---
 
